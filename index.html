@@ -1,0 +1,1602 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBSI Onlayn Akademyasi - AI asosidagi test platformasi</title>
+
+    <!-- Meta tags -->
+    <meta id="metaDescription" name="description"
+        content="MBSI Onlayn Akademyasi - O'quvchilar va talabalar uchun AI asosidagi test tayyorlash platformasi">
+    <meta id="metaKeywords" name="keywords" content="test, quiz, dtm, imtihon, o'zbekiston, ta'lim">
+    <meta name="author" content="SmartQuiz.uz">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+
+    <!-- Open Graph -->
+    <meta id="ogTitle" property="og:title" content="SmartQuiz.uz - AI asosidagi test platformasi">
+    <meta id="ogDescription" property="og:description"
+        content="AI yordamida testlar, video darslar va adaptiv o'rganish platformasi.">
+    <meta id="ogType" property="og:type" content="website">
+    <meta id="ogUrl" property="og:url" content="https://smartquiz.uz/uz/">
+    <meta id="ogLocale" property="og:locale" content="uz_UZ">
+    <meta property="og:site_name" content="SmartQuiz.uz">
+
+    <!-- Twitter -->
+    <meta id="twitterCard" name="twitter:card" content="summary_large_image">
+    <meta id="twitterTitle" name="twitter:title" content="SmartQuiz.uz - AI asosidagi test platformasi">
+    <meta id="twitterDescription" name="twitter:description"
+        content="AI yordamida testlar, video darslar va adaptiv o'rganish platformasi.">
+
+    <!-- Canonical / hreflang -->
+    <link id="canonicalLink" rel="canonical" href="https://smartquiz.uz/uz/">
+    <link id="altLinkUz" rel="alternate" hreflang="uz" href="https://smartquiz.uz/uz/">
+    <link id="altLinkEn" rel="alternate" hreflang="en" href="https://smartquiz.uz/en/">
+    <link id="altLinkRu" rel="alternate" hreflang="ru" href="https://smartquiz.uz/ru/">
+    <link id="altLinkEs" rel="alternate" hreflang="es" href="https://smartquiz.uz/es/">
+    <link id="altLinkXDefault" rel="alternate" hreflang="x-default" href="https://smartquiz.uz/uz/">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <p>MBSI Onlayn Akademyasi yuklanmoqda...</p>
+        </div>
+    </div>
+
+    <!-- Floating Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="#home">
+                        <div class="logo-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <span>MBSI<span class="text-accent">Onlayn</span>Akademyasi</span>
+                    </a>
+                </div>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active" data-i18n="nav_home">Bosh sahifa</a></li>
+                    <li><a href="#features" data-i18n="nav_features">Afzalliklar</a></li>
+                    <li><a href="#quizzes" data-i18n="nav_quizzes">Testlar</a></li>
+                    <li><a href="#videos" data-i18n="nav_videos">Videodarslar</a></li>
+                    <li><a href="#leaderboard" data-i18n="nav_top">Top</a></li>
+                    <li><a href="#user-stats" data-i18n="nav_stats">Statistika</a></li>
+                    <li><a href="#ai-assistant" data-i18n="nav_ai">AI</a></li>
+                    <li><a href="#premium" data-i18n="nav_premium">Premium</a></li>
+                </ul>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-ghost" onclick="openModal('login')">
+                        <i class="fas fa-sign-in-alt"></i> <span data-i18n="btn_login">Kirish</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="openModal('register')">
+                        <i class="fas fa-rocket"></i> <span data-i18n="btn_start">Boshlash</span>
+                    </button>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>   
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" onclick="closeMobileMenu()" data-i18n="nav_home">Bosh sahifa</a></li>
+            <li><a href="#features" onclick="closeMobileMenu()" data-i18n="nav_features">Afzalliklar</a></li>
+            <li><a href="#quizzes" onclick="closeMobileMenu()" data-i18n="nav_quizzes">Testlar</a></li>
+            <li><a href="#videos" onclick="closeMobileMenu()" data-i18n="nav_videos">Videodarslar</a></li>
+            <li><a href="#leaderboard" onclick="closeMobileMenu()" data-i18n="nav_top">Top</a></li>
+            <li><a href="#user-stats" onclick="closeMobileMenu()" data-i18n="nav_stats">Statistika</a></li>
+            <li><a href="#ai-assistant" onclick="closeMobileMenu()" data-i18n="nav_ai">AI</a></li>
+            <li><a href="#premium" onclick="closeMobileMenu()" data-i18n="nav_premium">Premium</a></li>
+            <li class="mobile-menu-actions">
+                <button class="btn btn-ghost btn-block" onclick="openModal('login'); closeMobileMenu();"
+                    data-i18n="btn_login">Kirish</button>
+                <button class="btn btn-primary btn-block" onclick="openModal('register'); closeMobileMenu();"
+                    data-i18n="btn_start">Boshlash</button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge animate-on-scroll">
+                        <i class="fas fa-sparkles"></i> <span data-i18n="hero_badge">#1 Test Platformasi
+                            O'zbekistonda</span>
+                    </div>
+                    <h1 class="hero-title animate-on-scroll">
+                        <span class="text-gradient" data-i18n="hero_title">AI yordamida</span> <br>
+                        <span class="typing-lock"><span class="typed-text" id="typedText"></span><span
+                                class="cursor-blink">|</span></span>
+                    </h1>
+                    <p class="hero-description animate-on-scroll" data-i18n="hero_desc">
+                        5 million+ o'quvchi va talabalar ishonchli platformasi.
+                        DTM, maktab va universitet imtihonlariga tayyorlaning.
+                    </p>
+
+                    <div class="hero-stats animate-on-scroll">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="5">0</span><span class="stat-suffix">M+</span>
+                            <span class="stat-label" data-i18n="stat_users">Foydalanuvchilar</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="50">0</span><span class="stat-suffix">K+</span>
+                            <span class="stat-label" data-i18n="stat_tests">Testlar</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="98">0</span><span class="stat-suffix">%</span>
+                            <span class="stat-label" data-i18n="stat_success">Muvaffaqiyat</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-buttons animate-on-scroll">
+                        <button class="btn btn-primary btn-large btn-glow" onclick="openModal('register')">
+                            <i class="fas fa-play"></i> <span data-i18n="btn_free_start">Bepul boshlash</span>
+                        </button>
+                        <button class="btn btn-glass btn-large" onclick="openModal('ai')">
+                            <i class="fas fa-robot"></i> <span data-i18n="btn_ai">AI Generator</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-trust animate-on-scroll">
+                        <div class="trust-avatars">
+                            <div class="trust-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">A
+                            </div>
+                            <div class="trust-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">S
+                            </div>
+                            <div class="trust-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">M
+                            </div>
+                            <div class="trust-avatar" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">D
+                            </div>
+                        </div>
+                        <span data-i18n="hero_trust">2,400+ ta foydalanuvchi bugun qo'shildi</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual animate-on-scroll">
+                    <div class="hero-card-stack">
+                        <div class="hero-card card-back-2">
+                            <div class="card-shimmer"></div>
+                        </div>
+                        <div class="hero-card card-back-1">
+                            <div class="card-shimmer"></div>
+                        </div>
+                        <div class="hero-card card-front">
+                            <div class="card-header-bar">
+                                <div class="card-dots">
+                                    <span class="dot dot-red"></span>
+                                    <span class="dot dot-yellow"></span>
+                                    <span class="dot dot-green"></span>
+                                </div>
+                                <span class="card-title-small">AI Quiz Generator</span>
+                            </div>
+                            <div class="card-body-content">
+                                <div class="quiz-preview-question">
+                                    <span class="q-number">01</span>
+                                    <p>Quyidagilardan qaysi biri dasturlash tilidir?</p>
+                                </div>
+                                <div class="quiz-preview-options">
+                                    <div class="q-option">
+                                        <span class="option-letter">A</span>
+                                        <span>HTML</span>
+                                    </div>
+                                    <div class="q-option correct">
+                                        <span class="option-letter">B</span>
+                                        <span>Python</span>
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="q-option">
+                                        <span class="option-letter">C</span>
+                                        <span>CSS</span>
+                                    </div>
+                                    <div class="q-option">
+                                        <span class="option-letter">D</span>
+                                        <span>SQL</span>
+                                    </div>
+                                </div>
+                                <div class="quiz-preview-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%;"></div>
+                                    </div>
+                                    <span>7 / 10 savollar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Elements -->
+                    <div class="floating-badge badge-1">
+                        <i class="fas fa-check-circle"></i> To'g'ri!
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <i class="fas fa-trophy"></i> #1 Reyting
+                    </div>
+                    <div class="floating-badge badge-3">
+                        <i class="fas fa-fire"></i> 7 kunlik streak
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee / Trusted By -->
+    <section class="trusted-by">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span class="trust-item"><i class="fas fa-graduation-cap"></i> DTM</span>
+                <span class="trust-item"><i class="fas fa-university"></i> TATU</span>
+                <span class="trust-item"><i class="fas fa-school"></i> INHA</span>
+                <span class="trust-item"><i class="fas fa-building"></i> Westminster</span>
+                <span class="trust-item"><i class="fas fa-landmark"></i> O'zMU</span>
+                <span class="trust-item"><i class="fas fa-graduation-cap"></i> SamDU</span>
+                <span class="trust-item"><i class="fas fa-university"></i> BuxDU</span>
+                <span class="trust-item"><i class="fas fa-school"></i> TDIU</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="trust-item"><i class="fas fa-graduation-cap"></i> DTM</span>
+                <span class="trust-item"><i class="fas fa-university"></i> TATU</span>
+                <span class="trust-item"><i class="fas fa-school"></i> INHA</span>
+                <span class="trust-item"><i class="fas fa-building"></i> Westminster</span>
+                <span class="trust-item"><i class="fas fa-landmark"></i> O'zMU</span>
+                <span class="trust-item"><i class="fas fa-graduation-cap"></i> SamDU</span>
+                <span class="trust-item"><i class="fas fa-university"></i> BuxDU</span>
+                <span class="trust-item"><i class="fas fa-school"></i> TDIU</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="features_badge">Afzalliklar</span>
+                <h2 data-i18n-html="features_title">Nega aynan <span class="text-gradient">SmartQuiz</span>?</h2>
+                <p data-i18n="features_sub">Boshqa platformalardan farqli afzalliklarimiz</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll" data-delay="0">
+                    <div class="feature-icon icon-purple">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 data-i18n="feat_ai_title">AI Generatsiya</h3>
+                    <p data-i18n="feat_ai_desc">Sun'iy intellekt yordamida istalgan mavzuda test yarating - sekundlar
+                        ichida</p>
+                    <div class="feature-tag" data-i18n="feat_new">Yangi</div>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-delay="100">
+                    <div class="feature-icon icon-pink">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 data-i18n="feat_gamification_title">Gamification</h3>
+                    <p data-i18n="feat_gamification_desc">Ballar, badgelar va reytinglar bilan o'rganishni qiziqarli
+                        qiling</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-delay="200">
+                    <div class="feature-icon icon-blue">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-i18n="feat_mobile_title">Mobil qulaylik</h3>
+                    <p data-i18n="feat_mobile_desc">Telefon, planshet va kompyuterlarda mukammal ishlaydi</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-delay="300">
+                    <div class="feature-icon icon-green">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-i18n="feat_stats_title">Chuqur Statistika</h3>
+                    <p data-i18n="feat_stats_desc">Zaif tomonlaringizni tahlil qiling va AI tavsiyalari oling</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-delay="400">
+                    <div class="feature-icon icon-orange">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 data-i18n="feat_lang_title">4 tilda</h3>
+                    <p data-i18n="feat_lang_desc">O'zbek, ingliz, rus va ispan tillarida to'liq qo'llab-quvvatlash</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll" data-delay="500">
+                    <div class="feature-icon icon-cyan">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 data-i18n="feat_security_title">Xavfsizlik</h3>
+                    <p data-i18n="feat_security_desc">Ma'lumotlaringiz 256-bit shifrlash bilan himoyalangan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="advantages" id="advantages">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge badge-gold" data-i18n="adv_badge">Afzalliklari</span>
+                <h2 data-i18n-html="adv_title_html">Platformamiz <span class="text-gradient">afzalliklari</span></h2>
+                <p data-i18n="adv_sub">SmartQuiz sizga nima beradi?</p>
+            </div>
+
+            <div class="advantages-grid">
+                <div class="advantage-item animate-on-scroll" data-delay="0">
+                    <div class="advantage-number">01</div>
+                    <div class="advantage-icon-wrap">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_01_title">To'liq video darslar, mashqlar va testlar</h3>
+                        <p data-i18n="adv_01_desc">Har bir mavzu bo'yicha video tushuntirishlar, amaliy mashqlar va
+                            interaktiv testlar - hammasi bitta platformada.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="100">
+                    <div class="advantage-number">02</div>
+                    <div class="advantage-icon-wrap icon-warm">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_02_title">Matematikadan tarix, fizika, biologiyagacha</h3>
+                        <p data-i18n="adv_02_desc">DTM va maktab dasturiga mos 15+ fan. Grafik dizayn, dasturlash,
+                            tillar va boshqa sohalar ham mavjud.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="200">
+                    <div class="advantage-number">03</div>
+                    <div class="advantage-icon-wrap icon-cool">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_03_title">Barcha darajalar uchun - boshlang'ichdan yuqorigacha</h3>
+                        <p data-i18n="adv_03_desc">Oson, o'rtacha va qiyin darajalardan boshlang. Tizim sizning
+                            darajangizga qarab savollar qiyinligini moslaydi.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="300">
+                    <div class="advantage-number">04</div>
+                    <div class="advantage-icon-wrap icon-success">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_04_title">O'zlashtirishni kuzatadigan tizim</h3>
+                        <p data-i18n="adv_04_desc">Har bir test natijasi saqlanadi. AI sizning kuchli va zaif
+                            tomonlaringizni tahlil qiladi va individual tavsiyalar beradi.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="400">
+                    <div class="advantage-number">05</div>
+                    <div class="advantage-icon-wrap icon-purple-grad">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_05_title">Harvard, MIT kabi universitet kurslari</h3>
+                        <p data-i18n="adv_05_desc">Dunyoning eng nufuzli universitetlari kurslari bilan integratsiya.
+                            Akademik darajadagi bilimlarni o'rganing.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="500">
+                    <div class="advantage-number">06</div>
+                    <div class="advantage-icon-wrap icon-pink-grad">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_06_title">Video, testlar, loyihalar va tajribaviy topshiriqlar</h3>
+                        <p data-i18n="adv_06_desc">Faqat nazariya emas - amaliy loyihalar, real vazifalar va portfolio
+                            uchun ishlar. O'rganganingizni darhol qo'llang.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="600">
+                    <div class="advantage-number">07</div>
+                    <div class="advantage-icon-wrap icon-gold-grad">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_07_title">Sertifikat olish imkoniyati</h3>
+                        <p data-i18n="adv_07_desc">Kurslarni muvaffaqiyatli tamomlaganingizda rasmiy sertifikat oling.
+                            Premium foydalanuvchilar uchun bepul.</p>
+                        <span class="advantage-badge" data-i18n="adv_badge_premium">Premium</span>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="700">
+                    <div class="advantage-number">08</div>
+                    <div class="advantage-icon-wrap icon-cool">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_08_title">Ba'zan bepul qatnashish mumkin</h3>
+                        <p data-i18n="adv_08_desc">Ko'pgina kurslar va testlarni bepul ishlash mumkin. Pullik qism faqat
+                            sertifikat va qo'shimcha imkoniyatlar uchun.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="800">
+                    <div class="advantage-number">09</div>
+                    <div class="advantage-icon-wrap icon-warm">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_09_title">Mavzular juda ko'p: grafik dizayn, dasturlash, til</h3>
+                        <p data-i18n="adv_09_desc">IT, san'at, tillar, biznes va boshqa yo'nalishlar. Qiziqishingizga
+                            qarab o'zingizga mos kursni tanlang.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="900">
+                    <div class="advantage-number">10</div>
+                    <div class="advantage-icon-wrap icon-success">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_10_title">Bir marta to'lab abadiy kirish</h3>
+                        <p data-i18n="adv_10_desc">Kursni sotib olganingizdan keyin doimiy kirish huquqiga ega bo'lasiz.
+                            Qayta-qayta to'lash shart emas.</p>
+                        <span class="advantage-badge" data-i18n="adv_badge_useful">Foydali</span>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="1000">
+                    <div class="advantage-number">11</div>
+                    <div class="advantage-icon-wrap icon-pink-grad">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_11_title">Qiziqarli testlar va kunlik topshiriqlar</h3>
+                        <p data-i18n="adv_11_desc">Har kuni yangi mashqlar va topshiriqlar. Kundalik streak tizimi bilan
+                            motivatsiyangizni ushlab turing.</p>
+                    </div>
+                </div>
+
+                <div class="advantage-item animate-on-scroll" data-delay="1100">
+                    <div class="advantage-number">12</div>
+                    <div class="advantage-icon-wrap icon-purple-grad">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="advantage-info">
+                        <h3 data-i18n="adv_12_title">Bepul versiya juda kuchli</h3>
+                        <p data-i18n="adv_12_desc">Kuniga 5 ta test, asosiy statistika va 2 ta fan - bepul rejada ham
+                            ko'p imkoniyatlar mavjud.</p>
+                        <span class="advantage-badge"
+                            style="background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.3); color: #10b981;"
+                            data-i18n="adv_badge_free">Bepul</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Quizzes -->
+    <section class="popular-quizzes" id="quizzes">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="quizzes_badge">Testlar</span>
+                <h2 data-i18n-html="quizzes_title">Ommabop <span class="text-gradient">testlar</span></h2>
+                <p data-i18n="quizzes_sub">Eng ko'p topshirilgan testlar</p>
+            </div>
+
+            <div class="quiz-categories animate-on-scroll">
+                <button class="category-btn active" data-category="all" data-i18n="filter_all">Hammasi</button>
+                <button class="category-btn" data-category="dtm" data-i18n="filter_dtm">DTM</button>
+                <button class="category-btn" data-category="math" data-i18n="filter_math">Matematika</button>
+                <button class="category-btn" data-category="science" data-i18n="filter_science">Fanlar</button>
+                <button class="category-btn" data-category="language" data-i18n="filter_language">Tillar</button>
+            </div>
+
+            <div class="quizzes-grid" id="quizzesGrid">
+                <!-- JS orqali yuklanadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Video Lessons -->
+    <section class="video-lessons" id="videos">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="videos_badge">Videodarslar</span>
+                <h2 data-i18n-html="videos_title">YouTube orqali <span class="text-gradient">o'rganish</span></h2>
+                <p data-i18n="videos_sub">Ustozlar bo'lmaganda ham o'rganishni davom ettiring</p>
+            </div>
+
+            <div class="video-tools animate-on-scroll">
+                <div class="video-search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input id="videoSearchInput" type="text" placeholder="Video nomi yoki kanal bo'yicha qidiring..."
+                        data-i18n-placeholder="video_search_placeholder">
+                </div>
+                <select id="videoSortSelect" class="video-sort-select" aria-label="Video tartibi">
+                    <option value="recommended" data-i18n="video_sort_recommended">Tavsiya qilingan</option>
+                    <option value="duration_asc" data-i18n="video_sort_short">Eng qisqa</option>
+                    <option value="duration_desc" data-i18n="video_sort_long">Eng uzun</option>
+                    <option value="title_asc" data-i18n="video_sort_az">Alifbo A-Z</option>
+                    <option value="title_desc" data-i18n="video_sort_za">Alifbo Z-A</option>
+                </select>
+            </div>
+
+            <div class="video-insights animate-on-scroll" id="videoInsights">
+                <!-- JS orqali yuklanadi -->
+            </div>
+
+            <div class="video-filters animate-on-scroll">
+                <button class="video-filter-btn active" data-video-category="all"
+                    data-i18n="filter_all">Hammasi</button>
+                <button class="video-filter-btn" data-video-category="math" data-i18n="filter_math">Matematika</button>
+                <button class="video-filter-btn" data-video-category="science"
+                    data-i18n="filter_science">Fanlar</button>
+                <button class="video-filter-btn" data-video-category="language"
+                    data-i18n="filter_language">Tillar</button>
+                <button class="video-filter-btn" data-video-category="it" data-i18n="filter_it">IT</button>
+            </div>
+
+            <div class="video-grid" id="videoGrid">
+                <!-- JS orqali yuklanadi -->
+            </div>
+
+            <div class="university-path-wrap animate-on-scroll" id="universityPathWrap">
+                <!-- JS orqali yo'nalishga mos universitetlar chiqadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section class="leaderboard-section" id="leaderboard">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="leader_badge">Reyting</span>
+                <h2 data-i18n-html="leader_title">Top <span class="text-gradient">foydalanuvchilar</span></h2>
+                <p data-i18n="leader_sub">Eng yaxshi natijalarni ko'rsatayotgan o'quvchilar</p>
+            </div>
+
+            <div class="leaderboard-container animate-on-scroll">
+                <!-- Top 3 Podium -->
+                <div class="podium">
+                    <div class="podium-item second">
+                        <div class="podium-avatar" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">S
+                        </div>
+                        <div class="podium-medal">&#129352;</div>
+                        <h4>Sardor A.</h4>
+                        <p>9,450 ball</p>
+                        <div class="podium-block block-2">2</div>
+                    </div>
+                    <div class="podium-item first">
+                        <div class="podium-crown"><i class="fas fa-crown"></i></div>
+                        <div class="podium-avatar" style="background: linear-gradient(135deg, #f5af19, #f12711);">A
+                        </div>
+                        <div class="podium-medal">&#129351;</div>
+                        <h4>Aziza M.</h4>
+                        <p>12,800 ball</p>
+                        <div class="podium-block block-1">1</div>
+                    </div>
+                    <div class="podium-item third">
+                        <div class="podium-avatar" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">J
+                        </div>
+                        <div class="podium-medal">&#129353;</div>
+                        <h4>Jasur K.</h4>
+                        <p>8,920 ball</p>
+                        <div class="podium-block block-3">3</div>
+                    </div>
+                </div>
+
+                <!-- Rest of leaderboard -->
+                <div class="leaderboard-list">
+                    <div class="leaderboard-row">
+                        <span class="rank">4</span>
+                        <div class="user-info">
+                            <div class="user-avatar-sm" style="background: linear-gradient(135deg, #667eea, #764ba2);">M
+                            </div>
+                            <span>Madina R.</span>
+                        </div>
+                        <span class="user-score">7,650 ball</span>
+                        <span class="user-trend up"><i class="fas fa-arrow-up"></i> 2</span>
+                    </div>
+                    <div class="leaderboard-row">
+                        <span class="rank">5</span>
+                        <div class="user-info">
+                            <div class="user-avatar-sm" style="background: linear-gradient(135deg, #f093fb, #f5576c);">B
+                            </div>
+                            <span>Bekzod T.</span>
+                        </div>
+                        <span class="user-score">7,200 ball</span>
+                        <span class="user-trend up"><i class="fas fa-arrow-up"></i> 5</span>
+                    </div>
+                    <div class="leaderboard-row">
+                        <span class="rank">6</span>
+                        <div class="user-info">
+                            <div class="user-avatar-sm" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">N
+                            </div>
+                            <span>Nilufar S.</span>
+                        </div>
+                        <span class="user-score">6,890 ball</span>
+                        <span class="user-trend down"><i class="fas fa-arrow-down"></i> 1</span>
+                    </div>
+                    <div class="leaderboard-row">
+                        <span class="rank">7</span>
+                        <div class="user-info">
+                            <div class="user-avatar-sm" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">O
+                            </div>
+                            <span>Otabek N.</span>
+                        </div>
+                        <span class="user-score">6,500 ball</span>
+                        <span class="user-trend same"><i class="fas fa-minus"></i> 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Stats Section -->
+    <section class="user-stats-section" id="user-stats">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="userstats_badge">Statistika</span>
+                <h2 data-i18n-html="userstats_title"><span class="text-gradient">Mening</span> natijalarim</h2>
+                <p data-i18n="userstats_sub">Bu bo'limda test natijalaringiz va progress ko'rsatkichlari chiqadi.</p>
+            </div>
+            <div class="leaderboard-row animate-on-scroll">
+                <span class="rank"><i class="fas fa-chart-line"></i></span>
+                <div class="user-info">
+                    <div class="user-avatar-sm" style="background: linear-gradient(135deg, #667eea, #764ba2);">S</div>
+                    <span data-i18n="userstats_empty">Statistika tez orada avtomatik yangilanadi</span>
+                </div>
+                <span class="user-score" data-i18n="userstats_zero_tests">0 test</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Personal Mentor Section -->
+    <section class="ai-mentor-section" id="ai-mentor">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="mentor_badge">AI Mentor</span>
+                <h2 data-i18n-html="mentor_title">AI Personal <span class="text-gradient">Mentor</span></h2>
+                <p data-i18n="mentor_sub">Darajangiz aniqlanadi, individual reja quriladi va har kunlik progress tahlil
+                    qilinadi.</p>
+            </div>
+
+            <div class="mentor-grid">
+                <article class="mentor-card mentor-main animate-on-scroll">
+                    <div class="mentor-main-head">
+                        <h3 data-i18n="mentor_main_title">Shaxsiy yo'l xaritangiz</h3>
+                        <span id="mentorLevelBadge" class="mentor-level-pill">Beginner</span>
+                    </div>
+                    <div class="mentor-score-wrap">
+                        <span class="mentor-score-label" data-i18n="mentor_score_label">Joriy o'zlashtirish</span>
+                        <strong id="mentorScoreValue" class="mentor-score-value">0%</strong>
+                    </div>
+                    <p id="mentorDailyFeedback" class="mentor-feedback" data-i18n="mentor_feedback_start">Bugungi
+                        o'qishdan keyin AI feedback shu yerda chiqadi.</p>
+
+                    <div class="mentor-actions">
+                        <label class="mentor-track-label">
+                            <span data-i18n="mentor_track_label">Fokus yo'nalish</span>
+                            <select id="mentorTrackSelect">
+                                <option value="auto" data-i18n="mentor_track_auto">Auto</option>
+                                <option value="it" data-i18n="track_it">IT</option>
+                                <option value="math" data-i18n="track_math">Matematika</option>
+                                <option value="science" data-i18n="track_science">Fanlar</option>
+                                <option value="language" data-i18n="track_language">Tillar</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-primary btn-small" type="button" id="mentorRefreshBtn">
+                            <i class="fas fa-arrows-rotate"></i> <span data-i18n="mentor_refresh_btn">Rejani
+                                yangilash</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="mentor-card mentor-roadmap animate-on-scroll">
+                    <h3 data-i18n="mentor_roadmap_title">Bugungi roadmap</h3>
+                    <ul class="mentor-roadmap-list" id="mentorRoadmapList">
+                        <li>...</li>
+                    </ul>
+                </article>
+
+                <article class="mentor-card mentor-metrics animate-on-scroll">
+                    <h3 data-i18n="mentor_metrics_title">Kunlik progress analytics</h3>
+                    <div class="mentor-metrics-grid">
+                        <div class="mentor-metric-item">
+                            <strong id="mentorTodayQuizCount">0</strong>
+                            <span data-i18n="mentor_metric_quiz">Bugungi testlar</span>
+                        </div>
+                        <div class="mentor-metric-item">
+                            <strong id="mentorTodayVideoMinutes">0m</strong>
+                            <span data-i18n="mentor_metric_video">Bugungi video daqiqalari</span>
+                        </div>
+                        <div class="mentor-metric-item">
+                            <strong id="mentorCurrentStreak">0</strong>
+                            <span data-i18n="mentor_metric_streak">Ketma-ket kun</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Tree Section -->
+    <section class="skill-tree-section" id="skill-tree">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="skill_badge">Skill Tree</span>
+                <h2 data-i18n-html="skill_title">Game-Style <span class="text-gradient">Skill Tree</span></h2>
+                <p data-i18n="skill_sub">Level, XP, Boss Test va global leaderboard bilan o'qishni o'yinga aylantiring.
+                </p>
+            </div>
+
+            <div class="skill-tree-grid">
+                <article class="skill-tree-panel animate-on-scroll">
+                    <div class="skill-stats">
+                        <div class="skill-stat-item">
+                            <span data-i18n="skill_xp_label">XP</span>
+                            <strong id="skillXpValue">0</strong>
+                        </div>
+                        <div class="skill-stat-item">
+                            <span data-i18n="skill_level_label">Level</span>
+                            <strong id="skillLevelValue">1</strong>
+                        </div>
+                        <div class="skill-stat-item">
+                            <span data-i18n="skill_rank_label">Global rank</span>
+                            <strong id="skillRankValue">#-</strong>
+                        </div>
+                    </div>
+
+                    <div class="skill-tree-nodes" id="skillTreeNodes"></div>
+
+                    <button class="btn btn-primary btn-small" type="button" id="startBossQuizBtn"
+                        onclick="startBossQuizFromSkillTree()">
+                        <i class="fas fa-dragon"></i> <span data-i18n="skill_boss_btn">Boss testni boshlash</span>
+                    </button>
+                </article>
+
+                <article class="skill-tree-panel animate-on-scroll">
+                    <h3 data-i18n="skill_leaderboard_title">Dunyo miqyosidagi yetakchilik   
+                    <div class="skill-leaderboard-list" id="globalLeaderboardList"></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-time Competition Section -->
+    <section class="competition-section" id="competition">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="comp_badge">Live Competition</span>
+                <h2 data-i18n-html="comp_title">Real-time <span class="text-gradient">Competition Mode</span></h2>
+                <p data-i18n="comp_sub">Bir vaqtda minglab o'quvchilar bilan musobaqa va jonli reyting.</p>
+            </div>
+
+            <div class="competition-grid">
+                <article class="competition-panel animate-on-scroll">
+                    <div class="competition-kpis">
+                        <div class="competition-kpi-item">
+                            <span data-i18n="comp_kpi_participants">Qatnashchilar</span>
+                            <strong id="competitionParticipants">0</strong>
+                        </div>
+                        <div class="competition-kpi-item">
+                            <span data-i18n="comp_kpi_timer">Qolgan vaqt</span>
+                            <strong id="competitionTimer">05:00</strong>
+                        </div>
+                        <div class="competition-kpi-item">
+                            <span data-i18n="comp_kpi_rank">Sizning rankingiz</span>
+                            <strong id="competitionMyRank">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="competition-actions">
+                        <button class="btn btn-primary btn-small" type="button" id="competitionStartBtn"
+                            onclick="startCompetitionMode()">
+                            <i class="fas fa-bolt"></i> <span data-i18n="comp_start_btn">Live turnirni boshlash</span>
+                        </button>
+                        <button class="btn btn-ghost btn-small" type="button" id="competitionJoinBtn"
+                            onclick="joinCompetitionNow()">
+                            <i class="fas fa-user-plus"></i> <span data-i18n="comp_join_btn">Musobaqaga
+                                qo'shilish</span>
+                        </button>
+                        <button class="btn btn-ghost btn-small" type="button" id="competitionStopBtn"
+                            onclick="stopCompetitionMode()">
+                            <i class="fas fa-stop"></i> <span data-i18n="comp_stop_btn">To'xtatish</span>
+                        </button>
+                    </div>
+
+                    <p class="competition-hint" id="competitionHint" data-i18n="comp_hint_idle">Live mode boshlangach
+                        reyting har soniya yangilanadi.</p>
+                </article>
+
+                <article class="competition-panel animate-on-scroll">
+                    <h3 data-i18n="comp_live_title">Jonli reyting</h3>
+                    <div class="competition-live-board" id="competitionLiveBoard"></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive 3D Learning Section -->
+    <section class="learning3d-section" id="learning-3d">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="lab_badge">Interactive 3D</span>
+                <h2 data-i18n-html="lab_title">Interactive <span class="text-gradient">3D Learning</span></h2>
+                <p data-i18n="lab_sub">Oddiy video o'rniga 3D tajriba: laboratoriya, anatomiya va tarixiy sahnalar.</p>
+            </div>
+
+            <div class="learning3d-grid">
+                <article class="learning3d-card animate-on-scroll">
+                    <div class="learning3d-icon icon-blue"><i class="fas fa-flask-vial"></i></div>
+                    <h3 data-i18n="lab_physics_title">Fizika 3D laboratoriya</h3>
+                    <p data-i18n="lab_physics_desc">Kuchlar, harakat va energiya modellarini interaktiv ko'ring.</p>
+                    <button class="btn btn-ghost btn-small" type="button" onclick="open3DLab('physics')">
+                        <i class="fas fa-cube"></i> <span data-i18n="lab_open_btn">3D labni ochish</span>
+                    </button>
+                </article>
+
+                <article class="learning3d-card animate-on-scroll">
+                    <div class="learning3d-icon icon-green"><i class="fas fa-dna"></i></div>
+                    <h3 data-i18n="lab_biology_title">Biologiya 3D tanasi</h3>
+                    <p data-i18n="lab_biology_desc">Hujayra, DNK va tizimlarni qatlamlar bilan o'rganing.</p>
+                    <button class="btn btn-ghost btn-small" type="button" onclick="open3DLab('biology')">
+                        <i class="fas fa-cube"></i> <span data-i18n="lab_open_btn">3D labni ochish</span>
+                    </button>
+                </article>
+
+                <article class="learning3d-card animate-on-scroll">
+                    <div class="learning3d-icon icon-orange"><i class="fas fa-chess-knight"></i></div>
+                    <h3 data-i18n="lab_history_title">Tarix 3D jang maydoni</h3>
+                    <p data-i18n="lab_history_desc">Tarixiy jarayonlarni jonli xarita va strategik vizual bilan ko'ring.
+                    </p>
+                    <button class="btn btn-ghost btn-small" type="button" onclick="open3DLab('history')">
+                        <i class="fas fa-cube"></i> <span data-i18n="lab_open_btn">3D labni ochish</span>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel-section" id="admin-panel" style="display:none;">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="admin_badge">Admin</span>
+                <h2 data-i18n="admin_title">Premium so'rovlari</h2>
+                <p data-i18n="admin_sub">Faqat siz ko'rasiz va tasdiqlaysiz</p>
+            </div>
+            <div class="admin-requests" id="adminRequests">
+                <div class="leaderboard-row">
+                    <span class="rank">-</span>
+                    <div class="user-info">
+                        <div class="user-avatar-sm" style="background: var(--bg-glass);">?</div>
+                        <span data-i18n="admin_empty">Hozircha so'rovlar yo'q</span>
+                    </div>
+                    <span class="user-score">0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section class="ai-assistant-section" id="ai-assistant">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge" data-i18n="ai_badge">AI Yordamchi</span>
+                <h2 data-i18n-html="ai_title">AI <span class="text-gradient">yordamchi</span></h2>
+                <p data-i18n="ai_sub">AI sayt ichida ishlaydi. Agar bloklansa, tashqi oynada oching.</p>
+            </div>
+
+            <div class="ai-embed-wrap animate-on-scroll">
+                <div class="ai-embed-top">
+                    <span><i class="fas fa-robot"></i> <span data-i18n="ai_header">MBSI Onlayn Akademiyasi AI Assistant</span></span>
+                    <div class="ai-status"><span class="ai-dot"></span> <span data-i18n="ai_status_online">Online</span>
+                    </div>
+                </div>
+
+                <div class="ai-chat-toolbar">
+                    <button class="btn btn-ghost btn-small" type="button" onclick="toggleAiHistoryPanel()">
+                        <i class="fas fa-clock-rotate-left"></i> <span data-i18n="ai_history_btn">History</span>
+                    </button>
+                    <button class="btn btn-ghost btn-small" type="button" onclick="startNewAiChat()">
+                        <i class="fas fa-plus"></i> <span data-i18n="ai_new_chat">New chat</span>
+                    </button>
+                </div>
+
+                <div class="ai-chat-messages" id="aiChatMessages">
+                    <div class="ai-message ai-message-bot">
+                        <div class="ai-bubble">
+                            <span data-i18n="ai_welcome">Salom! Men MBSI Onlayn Akademiyasi AI yordamchiman. Test, fanlar, o'qish rejasi
+                                yoki statistikangiz bo'yicha savol bering.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-suggestions">
+                    <button class="ai-chip" type="button"
+                        onclick="askAiSuggestion('Matematikani 7 kunda qanday o\'rganaman?')" data-i18n="ai_chip_1">7
+                        kunlik reja</button>
+                    <button class="ai-chip" type="button"
+                        onclick="askAiSuggestion('Ingliz tili uchun test strategiyasi')" data-i18n="ai_chip_2">Ingliz
+                        strategiyasi</button>
+                    <button class="ai-chip" type="button"
+                        onclick="askAiSuggestion('Bugun qaysi fanlardan boshlashim kerak?')"
+                        data-i18n="ai_chip_3">Bugungi plan</button>
+                    <button class="ai-chip" type="button"
+                        onclick="askAiSuggestion('SmartQuizni dunyo bozoriga olib chiqish uchun batafsil strategiya ber')"
+                        data-i18n="ai_chip_4">Global bozor strategiyasi</button>
+                </div>
+
+                <div class="ai-tools-grid">
+                    <article class="ai-tool-card">
+                        <h4 data-i18n="ai_hw_title">AI Homework Checker</h4>
+                        <p data-i18n="ai_hw_sub">Uyga vazifani yozing, AI xatolarni topib to'g'ri variantni beradi.</p>
+                        <form id="aiHomeworkForm" class="ai-tool-form">
+                            <textarea id="aiHomeworkInput" data-i18n-placeholder="ai_hw_placeholder"
+                                placeholder="Masala yoki javobingizni shu yerga yozing..." required></textarea>
+                            <button type="submit" class="btn btn-ghost btn-small">
+                                <i class="fas fa-check-double"></i> <span data-i18n="ai_hw_btn">Tekshirish</span>
+                            </button>
+                        </form>
+                    </article>
+                    <article class="ai-tool-card">
+                        <h4 data-i18n="ai_step_title">AI Explain Step-by-Step</h4>
+                        <p data-i18n="ai_step_sub">Mavzuni kiriting, AI bosqichma-bosqich tushuntiradi.</p>
+                        <form id="aiExplainForm" class="ai-tool-form">
+                            <textarea id="aiExplainInput" data-i18n-placeholder="ai_step_placeholder"
+                                placeholder="Qaysi mavzuni bosqichma-bosqich tushuntirish kerak?" required></textarea>
+                            <button type="submit" class="btn btn-ghost btn-small">
+                                <i class="fas fa-list-ol"></i> <span data-i18n="ai_step_btn">Tushuntirish</span>
+                            </button>
+                        </form>
+                    </article>
+                </div>
+
+                <div class="ai-history-wrap collapsed" id="aiHistoryWrap">
+                    <div class="ai-history-title" data-i18n="ai_history_title">Chat history</div>
+                    <div id="aiHistoryList" class="ai-history-list"></div>
+                </div>
+
+                <form class="ai-chat-form" id="aiChatForm" onsubmit="sendAiMessage(event)">
+                    <input id="aiUserInput" type="text" placeholder="Savolingizni yozing..."
+                        data-i18n-placeholder="ai_input" autocomplete="off" required>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> <span
+                            data-i18n="ai_send">Yuborish</span></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Section -->
+    <section class="premium-section" id="premium">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge badge-gold" data-i18n="premium_badge">Premium</span>
+                <h2 data-i18n-html="premium_title">Tariflar va <span class="text-gradient">narxlar</span></h2>
+                <p data-i18n="premium_sub">O'zingizga mos tarifni tanlang</p>
+            </div>
+
+            <div class="pricing-grid animate-on-scroll">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <span class="pricing-badge" data-i18n="plan_free_badge">Bepul</span>
+                        <h3 data-i18n="plan_free_name">Starter</h3>
+                        <div class="pricing-amount">
+                            <span class="price">0</span>
+                            <span class="currency">so'm</span>
+                        </div>
+                        <p data-i18n="plan_free_desc">Boshlang'ich foydalanuvchilar uchun</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li data-i18n="plan_free_f1"><i class="fas fa-check"></i> Kuniga 5 ta test</li>
+                        <li data-i18n="plan_free_f2"><i class="fas fa-check"></i> Asosiy statistika</li>
+                        <li data-i18n="plan_free_f3"><i class="fas fa-check"></i> 2 ta fan bo'yicha</li>
+                        <li class="disabled" data-i18n="plan_free_f4"><i class="fas fa-times"></i> AI Generator</li>
+                        <li class="disabled" data-i18n="plan_free_f5"><i class="fas fa-times"></i> Batafsil tahlil</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block" onclick="openModal('register')">
+                        <span data-i18n="plan_free_btn">Bepul boshlash</span>
+                    </button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card pricing-popular">
+                    <div class="popular-label" data-i18n="plan_popular">Eng mashhur</div>
+                    <div class="pricing-header">
+                        <span class="pricing-badge badge-pro">Pro</span>
+                        <h3 data-i18n="plan_pro_name">Professional</h3>
+                        <div class="pricing-amount">
+                            <span class="price">49,000</span>
+                            <span class="currency">so'm/oy</span>
+                        </div>
+                        <p data-i18n="plan_pro_desc">Jiddiy tayyorlanuvchilar uchun</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li data-i18n="plan_pro_f1"><i class="fas fa-check"></i> Cheksiz testlar</li>
+                        <li data-i18n="plan_pro_f2"><i class="fas fa-check"></i> Chuqur statistika</li>
+                        <li data-i18n="plan_pro_f3"><i class="fas fa-check"></i> Barcha fanlar</li>
+                        <li data-i18n="plan_pro_f4"><i class="fas fa-check"></i> AI Generator (50/kun)</li>
+                        <li data-i18n="plan_pro_f5"><i class="fas fa-check"></i> Batafsil tahlil</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block btn-glow" onclick="openModal('register')">
+                        <span data-i18n="plan_pro_btn">Sotib olish</span>
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <span class="pricing-badge badge-enterprise">Platinum</span>
+                        <h3 data-i18n="plan_platinum_name">Maktablar uchun</h3>
+                        <div class="pricing-amount">
+                            <span class="price">199,000</span>
+                            <span class="currency">so'm/oy</span>
+                        </div>
+                        <p data-i18n="plan_platinum_desc">Maktab va o'quv markazlari uchun</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li data-i18n="plan_platinum_f1"><i class="fas fa-check"></i> Hammasi Pro da bor</li>
+                        <li data-i18n="plan_platinum_f2"><i class="fas fa-check"></i> 50+ o'quvchi</li>
+                        <li data-i18n="plan_platinum_f3"><i class="fas fa-check"></i> Admin panel</li>
+                        <li data-i18n="plan_platinum_f4"><i class="fas fa-check"></i> Cheksiz AI Generator</li>
+                        <li data-i18n="plan_platinum_f5"><i class="fas fa-check"></i> Shaxsiy menejer</li>
+                    </ul>
+                    <button class="btn btn-outline btn-block" onclick="openModal('register')">
+                        <span data-i18n="plan_platinum_btn">Bog'lanish</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="ctaSection">
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <h2 data-i18n-html="cta_title">Bugunoq <span class="text-gradient">boshlang</span></h2>
+                <p data-i18n="cta_sub">Minglab o'quvchilar allaqachon muvaffaqiyatga erishmoqda. Keyingisi siz bo'ling!
+                </p>
+                <button class="btn btn-primary btn-large btn-glow" onclick="openModal('register')">
+                    <i class="fas fa-rocket"></i> <span data-i18n="cta_btn">Bepul ro'yxatdan o'tish</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo">
+                        <div class="logo-icon"><i class="fas fa-brain"></i></div>
+                        <span>MBSI<span class="text-accent">Onlayn</span>Akademyasi</span>
+                    </a>
+                    <p data-i18n="footer_desc">AI asosidagi eng kuchli test platformasi. O'rganish hech qachon bu qadar
+                        qiziqarli bo'lmagan!</p>
+                    <div class="footer-socials">
+                        <a href="https://t.me/tohtasinov10" target="_blank" rel="noopener noreferrer"
+                            aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="https://www.instagram.com/tuhtasinov_101/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@ufd5543" target="_blank" rel="noopener noreferrer"
+                            aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 data-i18n="footer_group_platform">Platforma</h4>
+                    <ul>
+                        <li><a href="#features" data-i18n="footer_link_features">Afzalliklar</a></li>
+                        <li><a href="#quizzes" data-i18n="footer_link_quizzes">Testlar</a></li>
+                        <li><a href="#videos" data-i18n="footer_link_videos">Videodarslar</a></li>
+                        <li><a href="#premium" data-i18n="footer_link_pricing">Narxlar</a></li>
+                        <li><a href="#" data-i18n="footer_link_faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 data-i18n="footer_group_subjects">Fanlar</h4>
+                    <ul>
+                        <li><a href="#" data-i18n="footer_sub_math">Matematika</a></li>
+                        <li><a href="#" data-i18n="footer_sub_physics">Fizika</a></li>
+                        <li><a href="#" data-i18n="footer_sub_english">Ingliz tili</a></li>
+                        <li><a href="#" data-i18n="footer_sub_history">Tarix</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4 data-i18n="footer_group_contact">Bog'lanish</h4>
+                    <ul>
+                        <li><a href="tel:+998901234567"><i class="fas fa-phone"></i> +998 99 817 40 94</a></li>
+                        <li><a href="mailto:info@smartquiz.uz"><i
+                                    class="fas fa-envelope"></i>tohtasinovsadullo1@gmail.com</a></li>
+                        <li><a href="#" data-i18n="footer_location"><i class="fas fa-map-marker-alt"></i> Andijon,
+                                O'zbekiston</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer_copyright">© 2026 SmartQuiz.uz - Barcha huquqlar himoyalangan</p>
+                <div class="footer-bottom-links">
+                    <a href="#" data-i18n="footer_privacy">Maxfiylik siyosati</a>
+                    <a href="#" data-i18n="footer_terms">Foydalanish shartlari</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('login')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h3 data-i18n="login_title">Xush kelibsiz!</h3>
+            <p class="modal-subtitle" data-i18n="login_sub">Hisobingizga kiring</p>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="text" id="loginEmail" placeholder="Email yoki telefon"
+                            data-i18n-placeholder="login_email_placeholder" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Parol"
+                            data-i18n-placeholder="login_password_placeholder" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="custom-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span data-i18n="login_remember">Eslab qolish</span>
+                    </label>
+                    <a href="#" data-i18n="login_forgot">Parolni unutdingizmi?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large">
+                    <i class="fas fa-sign-in-alt"></i> <span data-i18n="login_btn">Kirish</span>
+                </button>
+            </form>
+
+            <div class="modal-divider"><span data-i18n="modal_or">yoki</span></div>
+
+            <div class="social-login">
+                <button class="btn btn-social btn-google">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="btn btn-social btn-telegram">
+                    <i class="fab fa-telegram"></i> Telegram
+                </button>
+            </div>
+
+            <p class="modal-footer-text">
+                <span data-i18n="login_no_account">Hisobingiz yo'qmi?</span> <a href="#"
+                    onclick="switchModal('login','register')" data-i18n="login_signup_link">Ro'yxatdan o'tish</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('register')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon icon-register">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h3 data-i18n="register_title">Ro'yxatdan o'tish</h3>
+            <p class="modal-subtitle" data-i18n="register_sub">Yangi hisob yarating</p>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerName" placeholder="To'liq ism"
+                            data-i18n-placeholder="register_name_placeholder" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="registerEmail" placeholder="Email"
+                            data-i18n-placeholder="register_email_placeholder" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="registerPhone" placeholder="+998 90 123 45 67"
+                            data-i18n-placeholder="register_phone_placeholder" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="registerPassword" placeholder="Parol (kamida 6 belgi)"
+                            data-i18n-placeholder="register_password_placeholder" required minlength="6">
+                        <button type="button" class="toggle-password" onclick="togglePassword('registerPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large">
+                    <i class="fas fa-user-plus"></i> <span data-i18n="register_btn">Ro'yxatdan o'tish</span>
+                </button>
+            </form>
+
+            <div class="modal-divider"><span data-i18n="modal_or">yoki</span></div>
+
+            <div class="social-login">
+                <button class="btn btn-social btn-google">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button class="btn btn-social btn-telegram">
+                    <i class="fab fa-telegram"></i> Telegram
+                </button>
+            </div>
+
+            <p class="modal-footer-text">
+                <span data-i18n="register_have_account">Hisobingiz bormi?</span> <a href="#"
+                    onclick="switchModal('register','login')" data-i18n="register_login_link">Kirish</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content modal-lg profile-modal">
+            <button class="modal-close" onclick="closeModal('profile')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon icon-register">
+                <i class="fas fa-user-gear"></i>
+            </div>
+            <h3 data-i18n="profile_title">Profil</h3>
+            <p class="modal-subtitle" data-i18n="profile_sub">Ismingizni tahrir qiling, rasm qo'ying va XP'ni kuzating.
+            </p>
+
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar-preview" id="profileAvatarPreview">
+                    <img id="profileAvatarImage" alt="Profile avatar" style="display:none;">
+                    <div class="profile-avatar-fallback" id="profileAvatarFallback">U</div>
+                </div>
+                <div class="profile-avatar-actions">
+                    <label class="btn btn-ghost btn-small" for="profileAvatarInput">
+                        <i class="fas fa-image"></i> <span data-i18n="profile_avatar_pick">Rasm tanlash</span>
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-small" onclick="clearProfileAvatar()">
+                        <i class="fas fa-trash"></i> <span data-i18n="profile_avatar_remove">Rasmni olib tashlash</span>
+                    </button>
+                </div>
+                <input id="profileAvatarInput" type="file" accept="image/*" onchange="onProfileAvatarSelected(this)"
+                    hidden>
+            </div>
+
+            <div class="profile-xp-grid">
+                <div class="profile-xp-card total">
+                    <span class="label" data-i18n="profile_xp_label">Jami XP</span>
+                    <strong id="profileXpValue">0</strong>
+                </div>
+                <div class="profile-xp-card">
+                    <span class="label" data-i18n="profile_quiz_xp_label">Test XP</span>
+                    <strong id="profileQuizXpValue">0</strong>
+                </div>
+                <div class="profile-xp-card">
+                    <span class="label" data-i18n="profile_video_xp_label">Video XP</span>
+                    <strong id="profileVideoXpValue">0</strong>
+                </div>
+                <div class="profile-xp-card">
+                    <span class="label" data-i18n="profile_level_label">Level</span>
+                    <strong id="profileLevelValue">1</strong>
+                </div>
+                <div class="profile-xp-card">
+                    <span class="label" data-i18n="profile_rank_label">Rank</span>
+                    <strong id="profileRankValue">#-</strong>
+                </div>
+            </div>
+
+            <form id="profileForm" onsubmit="handleProfileSave(event)">
+                <div class="form-group">
+                    <label for="profileNameInput" data-i18n="profile_name_label">To'liq ism</label>
+                    <input type="text" id="profileNameInput" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profileEmailInput" data-i18n="profile_email_label">Email</label>
+                        <input type="text" id="profileEmailInput" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePhoneInput" data-i18n="profile_phone_label">Telefon</label>
+                        <input type="text" id="profilePhoneInput" readonly>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-large">
+                    <i class="fas fa-floppy-disk"></i> <span data-i18n="profile_save_btn">Saqlash</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Generator Modal -->
+    <div class="modal-overlay" id="aiModal">
+        <div class="modal-content modal-lg">
+            <button class="modal-close" onclick="closeModal('ai')">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon icon-ai">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h3 data-i18n="ai_modal_title">AI Test Generator</h3>
+            <p class="modal-subtitle" data-i18n="ai_modal_sub">Sun'iy intellekt yordamida test yarating</p>
+
+            <div class="ai-generator">
+                <div class="form-group">
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-book"></i>
+                        <input type="text" id="aiTopic" placeholder="Mavzu: Algebra, Tarix, Fizika..."
+                            data-i18n-placeholder="ai_topic_placeholder">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="ai_difficulty_label">Qiyinlik darajasi</label>
+                        <select id="aiDifficulty">
+                            <option value="easy" data-i18n="ai_diff_easy">Oson</option>
+                            <option value="medium" selected data-i18n="ai_diff_medium">O'rtacha</option>
+                            <option value="hard" data-i18n="ai_diff_hard">Qiyin</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="ai_count_label">Savollar soni</label>
+                        <input type="number" id="aiCount" min="5" max="50" value="10">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block btn-large btn-glow" onclick="generateQuestions()">
+                    <i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="ai_generate_btn">Yaratish</span>
+                </button>
+
+                <div class="ai-result" id="aiResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Player Modal -->
+    <div class="modal-overlay" id="quizPlayerModal">
+        <div class="modal-content modal-lg">
+            <button class="modal-close" onclick="closeQuiz()" aria-label="Yopish">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="quizPlayerContent">
+                <!-- JS orqali yuklanadi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="modal-overlay" id="videoPlayerModal">
+        <div class="modal-content modal-xl video-player-modal">
+            <button class="modal-close" onclick="closeVideoPlayer()" aria-label="Yopish">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 id="videoPlayerTitle" data-i18n="video_modal_title">Video dars</h3>
+            <div class="video-player-frame-wrap">
+                <iframe id="videoPlayerFrame" src="" title="SmartQuiz Video Player" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive 3D Modal -->
+    <div class="modal-overlay" id="learning3DModal">
+        <div class="modal-content modal-xl learning3d-modal">
+            <button class="modal-close" onclick="closeLearning3D()" aria-label="Yopish">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 id="learning3DTitle" data-i18n="lab_physics_title">Fizika 3D laboratoriya</h3>
+            <p id="learning3DDesc" class="modal-subtitle" data-i18n="lab_physics_desc">Kuchlar, harakat va energiya
+                modellarini interaktiv ko'ring.</p>
+
+            <div class="learning3d-toolbar">
+                <div class="learning3d-scenes">
+                    <button class="btn btn-ghost btn-small active" type="button" id="labScenePhysicsBtn"
+                        onclick="setLearning3DScene('physics')">
+                        <i class="fas fa-flask-vial"></i> <span data-i18n="lab_physics_short">Fizika</span>
+                    </button>
+                    <button class="btn btn-ghost btn-small" type="button" id="labSceneBiologyBtn"
+                        onclick="setLearning3DScene('biology')">
+                        <i class="fas fa-dna"></i> <span data-i18n="lab_biology_short">Biologiya</span>
+                    </button>
+                    <button class="btn btn-ghost btn-small" type="button" id="labSceneHistoryBtn"
+                        onclick="setLearning3DScene('history')">
+                        <i class="fas fa-chess-knight"></i> <span data-i18n="lab_history_short">Tarix</span>
+                    </button>
+                </div>
+                <div class="learning3d-controls">
+                    <label>
+                        <span data-i18n="lab_rotate_label">Burilish</span>
+                        <input type="range" id="lab3DRotation" min="-60" max="60" value="22">
+                    </label>
+                    <label>
+                        <span data-i18n="lab_zoom_label">Zoom</span>
+                        <input type="range" id="lab3DZoom" min="70" max="150" value="100">
+                    </label>
+                </div>
+            </div>
+
+            <div class="learning3d-canvas-wrap" id="learning3DCanvasWrap">
+                <canvas id="learning3DCanvas"></canvas>
+            </div>
+            <div class="learning3d-history-panel" id="learning3DHistoryPanel" hidden>
+                <div class="learning3d-history-head">
+                    <div>
+                        <div class="learning3d-history-badge" data-i18n="lab_history_timeline_badge">Janglar timeline
+                        </div>
+                        <h4 id="historyBattleName">Loy jangi</h4>
+                        <p id="historyBattleCounter">Jang 1/12</p>
+                    </div>
+                    <div class="learning3d-history-actions">
+                        <button class="btn btn-ghost btn-small" type="button" onclick="shiftHistoryBattle(-1)">
+                            <i class="fas fa-chevron-left"></i> <span data-i18n="lab_history_prev">Oldingi</span>
+                        </button>
+                        <button class="btn btn-ghost btn-small" type="button" onclick="shiftHistoryBattle(1)">
+                            <span data-i18n="lab_history_next">Keyingi</span> <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="learning3d-history-grid">
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_year_label">Yil</span>
+                        <strong id="historyBattleYear">1365</strong>
+                    </div>
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_location_label">Hudud</span>
+                        <strong id="historyBattleLocation">Movarounnahr</strong>
+                    </div>
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_left_commander_label">1-tomon podshoh/sarkarda</span>
+                        <strong id="historyBattleCommanderA">Amir Temur</strong>
+                    </div>
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_right_commander_label">2-tomon podshoh/sarkarda</span>
+                        <strong id="historyBattleCommanderB">Ilyosxo'ja</strong>
+                    </div>
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_left_troops_label">1-tomon qo'shini (taxminiy)</span>
+                        <strong id="historyBattleTroopsA">32,000</strong>
+                    </div>
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_right_troops_label">2-tomon qo'shini (taxminiy)</span>
+                        <strong id="historyBattleTroopsB">38,000</strong>
+                    </div>
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_left_formation_label">1-tomon pozitsiyasi</span>
+                        <strong id="historyBattleFormationA">Qanotli saf</strong>
+                    </div>
+                    <div class="learning3d-history-item">
+                        <span data-i18n="lab_history_right_formation_label">2-tomon pozitsiyasi</span>
+                        <strong id="historyBattleFormationB">Markaziy bosim</strong>
+                    </div>
+                    <div class="learning3d-history-item wide">
+                        <span data-i18n="lab_history_outcome_label">Natija</span>
+                        <strong id="historyBattleOutcome">Strategik xulosa va jang yakuni shu yerda chiqadi.</strong>
+                    </div>
+                </div>
+            </div>
+            <p class="learning3d-tip" data-i18n="lab_tip">Scene tugmalarini bosing va sliderlar bilan modelni
+                boshqaring.</p>
+        </div>
+    </div>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <!-- Code injected by live-server -->
+    <script>
+        // <![CDATA[  <-- For SVG support
+        if ('WebSocket' in window) {
+            (function () {
+                function refreshCSS() {
+                    var sheets = [].slice.call(document.getElementsByTagName("link"));
+                    var head = document.getElementsByTagName("head")[0];
+                    for (var i = 0; i < sheets.length; ++i) {
+                        var elem = sheets[i];
+                        var parent = elem.parentElement || head;
+                        parent.removeChild(elem);
+                        var rel = elem.rel;
+                        if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+                            var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+                            elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+                        }
+                        parent.appendChild(elem);
+                    }
+                }
+                var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+                var address = protocol + window.location.host + window.location.pathname + '/ws';
+                var socket = new WebSocket(address);
+                socket.onmessage = function (msg) {
+                    if (msg.data == 'reload') window.location.reload();
+                    else if (msg.data == 'refreshcss') refreshCSS();
+                };
+                if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+                    console.log('Live reload enabled.');
+                    sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+                }
+            })();
+        }
+        else {
+            console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+        }
+        // ]]>
+    </script>
+    <!-- Script.js dan KEYIN bo'lsin -->
+    <script src="script.js"></script>
+    <script src="ai-patch.js"></script>
+</body>
+
+</html>
